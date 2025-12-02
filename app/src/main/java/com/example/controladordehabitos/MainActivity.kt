@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.controladordehabitos.databinding.ActivityMainBinding
 import android.content.Context
+import android.content.Intent
 import androidx.appcompat.app.AlertDialog
 import android.widget.EditText
 import com.google.gson.Gson
@@ -34,6 +35,12 @@ class MainActivity : AppCompatActivity() {
         binding.btnAddHabito.setOnClickListener {
             showAddHabitDialog()
         }
+
+        binding.btnProgresso.setOnClickListener {
+            val intent = Intent(this, ProgressoActivity::class.java)
+            startActivity(intent)
+        }
+
     }
 
     private fun showAddHabitDialog() {
@@ -62,7 +69,6 @@ class MainActivity : AppCompatActivity() {
         editor.putString("habit_list", json)
         editor.apply()
     }
-
     private fun loadHabits() {
         val shared = getSharedPreferences("habits", Context.MODE_PRIVATE)
         val json = shared.getString("habit_list", null)
